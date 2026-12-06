@@ -16,7 +16,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 public class SecurityConfig {
  @Bean SecurityFilterChain securityFilterChain(HttpSecurity http)throws Exception{
   http.csrf(c->c.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
-   .authorizeHttpRequests(a->a.requestMatchers("/api/auth/csrf","/api/auth/register","/api/auth/login").permitAll().anyRequest().authenticated())
+   .authorizeHttpRequests(a->a.requestMatchers("/","/index.html","/style.css","/script.js","/api/auth/csrf","/api/auth/register","/api/auth/login").permitAll().anyRequest().authenticated())
    .exceptionHandling(e->e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
    .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
    .formLogin(f->f.disable()).httpBasic(b->b.disable()).logout(l->l.disable());
