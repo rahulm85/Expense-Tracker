@@ -8,6 +8,6 @@ public enum TransactionType {
 
     @JsonCreator
     public static TransactionType from(String value) {
-        return TransactionType.valueOf(value.trim().toUpperCase());
+        return value == null ? null : TransactionType.valueOf(value.trim().toUpperCase());
     }
 }
