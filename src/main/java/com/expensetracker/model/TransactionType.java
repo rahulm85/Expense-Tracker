@@ -1,6 +1,13 @@
 package com.expensetracker.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 public enum TransactionType {
     INCOME,
-    EXPENSE
+    EXPENSE;
+
+    @JsonCreator
+    public static TransactionType from(String value) {
+        return TransactionType.valueOf(value.trim().toUpperCase());
+    }
 }
