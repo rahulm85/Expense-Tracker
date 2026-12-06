@@ -1,7 +1,6 @@
 package com.expensetracker.dto;
 
 import com.expensetracker.model.Transaction;
-import com.expensetracker.model.TransactionType;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
